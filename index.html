@@ -81,7 +81,7 @@ body{background:var(--lav);color:var(--night);font-family:var(--font-body);font-
 .wa:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .anggota{list-style:none;margin:0;padding:0;counter-reset:a}
 .anggota li{counter-increment:a;display:flex;gap:10px;padding:8px 6px;border-bottom:1px dashed #D6C8F5;overflow-wrap:anywhere}
-.anggota li::before{content:counter(a);min-width:22px;color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px;padding-top:1px}
+.anggota li::before{content:"\2726";min-width:16px;color:var(--lav);font-size:12px;padding-top:3px}
 .anggota li:last-child{border-bottom:0}
 .anggota li.match{background:var(--lav);border-radius:10px;font-weight:700;color:var(--night);border-bottom-color:transparent}
 .anggota li.match::before{content:"✦";color:#fff}
@@ -102,8 +102,6 @@ html{scroll-behavior:smooth}
   <img class="logo" src="logo.png" alt="PIKSI 2026" width="864" height="468">
   <p class="tagline">Cek kamu masuk jamaah berapa dan siapa wali jamaahmu.</p>
   <div class="stats">
-    <span class="pill"><b id="m-peserta">–</b>peserta</span>
-    <span class="pill"><b id="m-jamaah">–</b>jamaah</span>
     <span class="pill">Diperbarui <b id="m-update" style="font-family:var(--font-body);font-size:14px;font-weight:700">–</b></span>
   </div>
   <span class="spark" style="top:18%;left:8%;font-size:14px">✦</span>
@@ -147,7 +145,7 @@ html{scroll-behavior:smooth}
                '<a class="wa" href="https://wa.me/'+esc(w.wa)+'" target="_blank" rel="noopener">Chat WhatsApp</a></div>';
       }).join('');
       var li=j.anggota.map(function(n){return '<li'+(m.indexOf(n)>-1?' class="match"':'')+'>'+esc(n)+'</li>';}).join('');
-      html+='<section class="card" id="jamaah-'+j.jamaah+'"><h2><span>Jamaah <span class="no">'+j.jamaah+'</span></span><span class="count">'+j.anggota.length+' orang</span></h2>'+
+      html+='<section class="card" id="jamaah-'+j.jamaah+'"><h2><span>Jamaah <span class="no">'+j.jamaah+'</span></span></h2>'+
             '<div class="wali"><h3>Wali jamaah</h3>'+wali+'</div><ol class="anggota">'+li+'</ol></section>';
     });
     grid.innerHTML=html;
@@ -159,9 +157,6 @@ html{scroll-behavior:smooth}
 
   function init(d){
     data=d;
-    var total=0; d.jamaah.forEach(function(j){total+=j.anggota.length;});
-    document.getElementById('m-peserta').textContent=total;
-    document.getElementById('m-jamaah').textContent=d.jamaah.length;
     document.getElementById('m-update').textContent=d.diperbarui;
     render('');
     cari.addEventListener('input',function(){render(cari.value);});
