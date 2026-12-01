@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jamaah PIKSI 2026</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: kepala halaman + kotak cari, lalu grid kartu jamaah (1 kolom di HP, 2 di layar lebar) */
+:root{
+  --bg:#f4f1ea; --card:#ffffff; --ink:#14323a; --muted:#5b6f73; --line:#d9d4c7;
+  --accent:#0e6b6b; --accent-soft:#dff0ee; --mark:#ffd86b;
+  --font-display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --font-body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1c20; --card:#16282d; --ink:#e8efee; --muted:#9bb0b3; --line:#2a4047;
+    --accent:#5cc7bd; --accent-soft:#1c3a3e; --mark:#8a6a14; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1c20; --card:#16282d; --ink:#e8efee; --muted:#9bb0b3; --line:#2a4047;
+  --accent:#5cc7bd; --accent-soft:#1c3a3e; --mark:#8a6a14; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 56px}
+header h1{font-family:var(--font-display);font-size:clamp(28px,6vw,40px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:var(--muted)}
+.meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+.search{margin:22px 0 10px}
+.search label{display:block;font-weight:600;margin-bottom:6px}
+.search input{width:100%;padding:13px 14px;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px}
+.search input:focus-visible{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.hasil{min-height:24px;margin:8px 0 18px;font-size:15px}
+.hasil .hit{display:inline-block;background:var(--accent-soft);color:var(--ink);border-radius:8px;padding:6px 10px;margin:0 6px 6px 0}
+.hasil .hit b{color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card h2{font-family:var(--font-display);font-size:22px;margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h2 span{font-family:var(--font-body);font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:99px;font-variant-numeric:tabular-nums}
+.wali{margin:14px 0 12px;padding:12px;background:var(--accent-soft);border-radius:10px}
+.wali h3{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wali-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:5px 0}
+.wali-row+.wali-row{border-top:1px solid var(--line)}
+.wali-row .n{font-weight:600}
+.wali-row .p{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.wali-row a{color:var(--accent);font-weight:600;font-size:14px}
+.anggota{list-style:none;margin:0;padding:0;columns:1;}
+.anggota li{padding:6px 0;border-bottom:1px solid var(--line);break-inside:avoid;overflow-wrap:anywhere}
+.anggota li:last-child{border-bottom:0}
+.anggota li.match{background:var(--mark);border-radius:6px;padding-left:8px;margin:0 -8px;padding-right:8px;font-weight:600}
+.kosong{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+footer{margin-top:28px;font-size:13px;color:var(--muted)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Jamaah PIKSI 2026</h1>
+    <p>Cek kamu masuk jamaah berapa dan siapa wali jamaahmu.</p>
+    <div class="meta">
+      <span><b id="m-peserta">–</b> peserta</span>
+      <span><b id="m-jamaah">–</b> jamaah</span>
+      <span>Diperbarui: <b id="m-update">–</b></span>
+    </div>
+  </header>
+
+  <div class="search">
+    <label for="cari">Cari namamu</label>
+    <input id="cari" type="search" autocomplete="off" placeholder="Ketik nama, misalnya Rizky">
+  </div>
+  <div class="hasil" id="hasil" aria-live="polite"></div>
+
+  <main class="grid" id="grid"></main>
+  <div class="kosong" id="kosong" hidden>Nama tidak ditemukan. Coba ketik sebagian nama saja, atau hubungi panitia kalau kamu belum terdaftar.</div>
+
+  <footer>Kalau jamaahmu belum benar atau namamu belum ada, hubungi panitia. Jamaah bisa berubah sampai hari acara.</footer>
+</div>
+
+<script>
+(function(){
+  var grid=document.getElementById('grid'), cari=document.getElementById('cari');
+  var hasil=document.getElementById('hasil'), kosong=document.getElementById('kosong');
+  var data=null;
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
+
+  function render(q){
+    var nq=norm(q), kartu=[], hits=[], html='';
+    data.jamaah.forEach(function(j){
+      var m=[];
+      j.anggota.forEach(function(n){ if(nq && norm(n).indexOf(nq)>-1){ m.push(n); hits.push({n:n,j:j.jamaah}); } });
+      if(!nq || m.length){ kartu.push({j:j,m:m}); }
+    });
+    kartu.forEach(function(k){
+      var j=k.j;
+      var wali=j.wali.map(function(w){
+        return '<div class="wali-row"><span class="n">'+esc(w.nama)+'</span><span class="p">'+esc(w.hp)+'</span>'+
+               '<a href="https://wa.me/'+esc(w.wa)+'" target="_blank" rel="noopener">Chat WhatsApp</a></div>';
+      }).join('');
+      var li=j.anggota.map(function(n){
+        return '<li'+(k.m.indexOf(n)>-1?' class="match"':'')+'>'+esc(n)+'</li>';
+      }).join('');
+      html+='<section class="card" id="jamaah-'+j.jamaah+'"><h2>Jamaah '+j.jamaah+'<span>'+j.anggota.length+' orang</span></h2>'+
+            '<div class="wali"><h3>Wali jamaah</h3>'+wali+'</div><ul class="anggota">'+li+'</ul></section>';
+    });
+    grid.innerHTML=html;
+    kosong.hidden=!(nq && !kartu.length);
+    if(!nq){ hasil.innerHTML=''; }
+    else if(hits.length){
+      hasil.innerHTML=hits.slice(0,8).map(function(h){return '<span class="hit">'+esc(h.n)+' &rarr; <b>Jamaah '+h.j+'</b></span>';}).join('')+(hits.length>8?'<span class="hit">+'+(hits.length-8)+' lainnya</span>':'');
+    } else { hasil.innerHTML=''; }
+  }
+
+  function init(d){
+    data=d;
+    var total=0; d.jamaah.forEach(function(j){total+=j.anggota.length;});
+    document.getElementById('m-peserta').textContent=total;
+    document.getElementById('m-jamaah').textContent=d.jamaah.length;
+    document.getElementById('m-update').textContent=d.diperbarui;
+    render('');
+    cari.addEventListener('input',function(){ render(cari.value); });
+  }
+
+  fetch('data.json',{cache:'no-store'}).then(function(r){return r.json();}).then(init).catch(function(){
+    grid.innerHTML='<div class="kosong">Data belum bisa dimuat. Muat ulang halaman ini.</div>';
+  });
+})();
+</script>
+</body>
+</html>
